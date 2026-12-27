@@ -123,12 +123,12 @@
       "conceptLabel": "Concept illustration",
       "meta": "01 / Web / Full-stack",
       "year": "2026",
-      "title": "Your first flagship project",
+      "title": "Nubes Repona",
       "tagline": "Clear problem, clean solution.",
-      "description": "Describe what you built, who it was for, and why it matters. Update this right inside data/portfolio.json or via /admin.html.",
+      "description": "Your digital world. One beautiful, secure space.",
       "contribution": "Architecture, UI design, frontend development and backend API.",
-      "liveUrl": "",
-      "repoUrl": "https://github.com/your-handle/project-one"
+      "liveUrl": "cloudora-one.vercel.app",
+      "repoUrl": "https://github.com/ANU5565/NubesRepono"
     },
     {
       "id": "project-2",
