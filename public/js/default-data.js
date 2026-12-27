@@ -8,7 +8,7 @@
     "statusTag": "✳ Strategy · Content · Web",
     "timezone": "Asia/Kolkata",
     "locale": "en-IN",
-    "bio": "Hi, I’m Your Name. I build brands, create content and develop things for the internet.",
+    "bio": "Hi, I’m Your Anuu. I build weird things, create chaos and develop things for the internet.",
     "exploreCta": "Explore my work ↓",
     "avatar": {
       "src": "assets/avatar.jpg",
