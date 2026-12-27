@@ -1,0 +1,88 @@
+@keyframes bob {
+  50% {
+    transform: translateY(-12px) rotate(12deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes deskBob {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+@keyframes deskEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal.ready {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.reveal.ready.show {
+  opacity: 1;
+  transform: none;
+  transition: opacity .35s ease-out, transform .9s var(--spring);
+}
+
+.servicecard.ready.show {
+  transition-delay: var(--delay, 0ms);
+}
+
+.wordreveal {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity .5s, transform .65s var(--ease);
+  transition-delay: var(--d);
+}
+
+.words-on .wordreveal {
+  opacity: 1;
+  transform: none;
+}
+
+.scrollprogress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--secondary);
+  z-index: 100;
+  width: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal.ready,
+  .wordreveal {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfolio Editor — Admin</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <style>
+    body { background: var(--bg); }
+    .admin-wrap { max-width: 960px; margin: 0 auto; padding: 24px 20px 64px; }
+    .admin-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .card { background: var(--white); border: 1px solid #c5d2e5; border-radius: 20px; padding: 22px; margin-bottom: 18px; }
+    .card h2 { margin-top: 0; font-size: 24px; letter-spacing: -.03em; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: grid; gap: 4px; font-size: 13px; }
+    label.full { grid-column: 1 / -1; }
+    input, textarea, select { width: 100%; border: 1px solid var(--soft); border-radius: 10px; padding: 9px 12px; font: inherit; background: var(--white); color: var(--ink); }
+    textarea { min-height: 76px; resize: vertical; }
+    .project-item { border: 1px solid var(--surface); background: #f7faff; border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .project-item-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn-outline { border: 1px solid var(--soft); background: var(--white); color: var(--ink); border-radius: 14px; padding: 7px 14px; font-size: 13px; }
+    .btn-outline:hover { background: var(--surface); }
+    .btn-danger { border: 1px solid #c98689; background: #fff5f5; color: #8b1e24; border-radius: 12px; padding: 6px 10px; font-size: 12px; }
+    .status { font-size: 14px; margin: 0; }
+    .status.ok { color: #1f4f2b; }
+    .status.err { color: #8b1e24; }
+    .msg { border-top: 1px solid var(--surface); padding: 12px 0; }
+    .msg:first-child { border-top: 0; }
+    .msg small { color: #526786; }
+    @media (max-width: 700px) { .field-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <div class="admin-top">
+      <div>
+        <div class="eyebrow">Local Portfolio Editor</div>
+        <h1 style="margin:4px 0;font-weight:400;letter-spacing:-.04em">Customize your portfolio.</h1>
+      </div>
+      <div class="btn-row">
+        <a class="btn-outline" href="/">← View live site</a>
+        <button class="pill" id="saveBtn" type="button">Save changes</button>
+      </div>
+    </div>
+
+    <p class="status" id="statusMsg" aria-live="polite"></p>
+
+    <section class="card" style="padding:22px">
+      <h2>Profile &amp; Links</h2>
+      <div class="field-grid">
+        <label>Full Name <input id="p_name" /></label>
+        <label>Monogram (e.g. rk.) <input id="p_monogram" /></label>
+        <label>Role / Browser Title <input id="p_roleTitle" /></label>
+        <label>Status Tag <input id="p_statusTag" /></label>
+        <label class="full">Hero Bio <textarea id="p_bio"></textarea></label>
+        <label>Email <input id="p_email" type="email" /></label>
+        <label>Avatar File
+          <select id="p_avatar">
+            <option value="assets/avatar.jpg">Glossy 3D Avatar (v1 - strong likeness)</option>
+            <option value="assets/avatar-glossy-v2.jpg">Glossy 3D Avatar (v2 - vinyl style)</option>
+            <option value="assets/photo-centered.jpg">Cropped Real Photo</option>
+          </select>
+        </label>
+        <label>LinkedIn URL <input id="s_linkedin" /></label>
+        <label>Instagram URL <input id="s_instagram" /></label>
+        <label>GitHub URL <input id="s_github" /></label>
+        <label>Mini-Browser Label <input id="p_browserLabel" placeholder="yourname / web" /></label>
+      </div>
+    </section>
+
+    <section class="card" style="padding:22px">
+      <div class="admin-top" style="margin-bottom:12px">
+        <h2 style="margin:0">Projects</h2>
+        <button class="btn-outline" id="addProjectBtn" type="button">+ Add project</button>
+      </div>
+      <div id="projectsList"></div>
+    </section>
+
+    <section class="card" style="padding:22px">
+      <h2>Contact Form Messages</h2>
+      <div id="messagesList"><p class="status">Loading messages...</p></div>
+    </section>
+  </div>
+
+  <script>
+    let portfolio = null;
+
+    function setStatus(text, isErr = false) {
+      const el = document.getElementById('statusMsg');
+      el.textContent = text;
+      el.className = 'status ' + (isErr ? 'err' : 'ok');
+    }
+
+    function escapeAttr(val = '') {
+      return String(val).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    }
+
+    function renderProjects() {
+      const wrap = document.getElementById('projectsList');
+      wrap.innerHTML = portfolio.projects.map((p, idx) => `
+        <div class="project-item" data-idx="${idx}">
+          <div class="project-item-head">
+            <strong>Project ${idx + 1}: ${escapeAttr(p.title || 'Untitled')}</strong>
+            <button type="button" class="btn-danger" data-remove="${idx}">Remove</button>
+          </div>
+          <div class="field-grid">
+            <label>Title <input data-field="title" value="${escapeAttr(p.title)}" /></label>
+            <label>Tagline <input data-field="tagline" value="${escapeAttr(p.tagline)}" /></label>
+            <label>Category (matches filter id) <input data-field="kind" value="${escapeAttr(p.kind || 'strategy')}" /></label>
+            <label>Meta Label <input data-field="meta" value="${escapeAttr(p.meta)}" /></label>
+            <label>Year <input data-field="year" value="${escapeAttr(p.year)}" /></label>
+            <label>Pastel Theme
+              <select data-field="theme">
+                <option value="cream" ${p.theme === 'cream' ? 'selected' : ''}>Cream</option>
+                <option value="sage" ${p.theme === 'sage' ? 'selected' : ''}>Sage</option>
+                <option value="lilac" ${p.theme === 'lilac' ? 'selected' : ''}>Lilac</option>
+                <option value="peach" ${p.theme === 'peach' ? 'selected' : ''}>Peach</option>
+              </select>
+            </label>
+            <label>Mockup Style
+              <select data-field="mockupType">
+                <option value="paper" ${p.mockupType === 'paper' ? 'selected' : ''}>Paper</option>
+                <option value="board" ${p.mockupType === 'board' ? 'selected' : ''}>Planning Board</option>
+                <option value="tags" ${p.mockupType === 'tags' ? 'selected' : ''}>Tag Map</option>
+                <option value="phone" ${p.mockupType === 'phone' ? 'selected' : ''}>Phone Frame</option>
+              </select>
+            </label>
+            <label>Art Label <input data-field="artLabel" value="${escapeAttr(p.artLabel)}" /></label>
+            <label>Live URL <input data-field="liveUrl" value="${escapeAttr(p.liveUrl || '')}" placeholder="https://..." /></label>
+            <label>Repo / Source URL <input data-field="repoUrl" value="${escapeAttr(p.repoUrl || '')}" placeholder="https://github.com/..." /></label>
+            <label class="full">Description <textarea data-field="description">${escapeAttr(p.description)}</textarea></label>
+            <label class="full">My Contribution <input data-field="contribution" value="${escapeAttr(p.contribution)}" /></label>
+          </div>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('[data-remove]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          syncProjectsFromDom();
+          portfolio.projects.splice(Number(btn.dataset.remove), 1);
+          renderProjects();
+        });
+      });
+    }
+
+    function syncProjectsFromDom() {
+      document.querySelectorAll('.project-item').forEach((card) => {
+        const idx = Number(card.dataset.idx);
+        card.querySelectorAll('[data-field]').forEach((input) => {
+          portfolio.projects[idx][input.dataset.field] = input.value.trim();
+        });
+      });
+    }
+
+    function syncFormToData() {
+      portfolio.profile.name = document.getElementById('p_name').value.trim();
+      portfolio.profile.monogram = document.getElementById('p_monogram').value.trim();
+      portfolio.profile.roleTitle = document.getElementById('p_roleTitle').value.trim();
+      portfolio.profile.statusTag = document.getElementById('p_statusTag').value.trim();
+      portfolio.profile.bio = document.getElementById('p_bio').value.trim();
+      portfolio.profile.email = document.getElementById('p_email').value.trim();
+      portfolio.profile.emailSubject = `Project inquiry — ${portfolio.profile.name}`;
+      portfolio.profile.browserLabel = document.getElementById('p_browserLabel').value.trim();
+      portfolio.profile.avatar.src = document.getElementById('p_avatar').value;
+
+      const linkedin = document.getElementById('s_linkedin').value.trim();
+      const instagram = document.getElementById('s_instagram').value.trim();
+      const github = document.getElementById('s_github').value.trim();
+
+      portfolio.socials = portfolio.socials || {};
+      if (linkedin) portfolio.socials.linkedin = { label: 'LinkedIn', url: linkedin };
+      else delete portfolio.socials.linkedin;
+      if (instagram) portfolio.socials.instagram = { label: 'Instagram', url: instagram };
+      else delete portfolio.socials.instagram;
+      if (github) portfolio.socials.github = { label: 'GitHub', url: github };
+      else delete portfolio.socials.github;
+
+      // Keep desktop floating social icons synced automatically
+      (portfolio.heroApps || []).forEach((app) => {
+        if (app.id === 'linkedin' && linkedin) app.href = linkedin;
+        if (app.id === 'instagram' && instagram) app.href = instagram;
+      });
+
+      syncProjectsFromDom();
+    }
+
+    async function load() {
+      try {
+        const res = await fetch('/api/portfolio', { cache: 'no-store' });
+        if (!res.ok) throw new Error('Run npm start to load data from backend.');
+        portfolio = await res.json();
+
+        document.getElementById('p_name').value = portfolio.profile.name || '';
+        document.getElementById('p_monogram').value = portfolio.profile.monogram || '';
+        document.getElementById('p_roleTitle').value = portfolio.profile.roleTitle || '';
+        document.getElementById('p_statusTag').value = portfolio.profile.statusTag || '';
+        document.getElementById('p_bio').value = portfolio.profile.bio || '';
+        document.getElementById('p_email').value = portfolio.profile.email || '';
+        document.getElementById('p_avatar').value = portfolio.profile.avatar?.src || 'assets/avatar.jpg';
+        document.getElementById('p_browserLabel').value = portfolio.profile.browserLabel || '';
+        document.getElementById('s_linkedin').value = portfolio.socials?.linkedin?.url || '';
+        document.getElementById('s_instagram').value = portfolio.socials?.instagram?.url || '';
+        document.getElementById('s_github').value = portfolio.socials?.github?.url || '';
+
+        renderProjects();
+      } catch (err) {
+        setStatus(err.message, true);
+      }
+
+      try {
+        const mRes = await fetch('/api/messages', { cache: 'no-store' });
+        const mData = await mRes.json();
+        const mWrap = document.getElementById('messagesList');
+        if (!mRes.ok) {
+          mWrap.innerHTML = `<p class="status err">${escapeAttr(mData.error || 'Cannot load messages.')}</p>`;
+          return;
+        }
+        const list = mData.messages || [];
+        mWrap.innerHTML = list.length
+          ? list.map((m) => `
+              <div class="msg">
+                <strong>${escapeAttr(m.name)}</strong> &lt;${escapeAttr(m.email)}&gt;
+                <br/><small>${escapeAttr(new Date(m.createdAt).toLocaleString())}</small>
+                <p style="margin:6px 0 0">${escapeAttr(m.message)}</p>
+              </div>`).join('')
+          : '<p class="status">No messages yet.</p>';
+      } catch {
+        document.getElementById('messagesList').innerHTML = '<p class="status err">Start the backend server to view messages.</p>';
+      }
+    }
+
+    document.getElementById('addProjectBtn').addEventListener('click', () => {
+      if (!portfolio) return;
+      syncProjectsFromDom();
+      const n = portfolio.projects.length + 1;
+      portfolio.projects.push({
+        id: `project-${Date.now()}`,
+        anchorId: '',
+        kind: 'strategy',
+        theme: ['cream', 'sage', 'lilac', 'peach'][(n - 1) % 4],
+        mockupType: 'paper',
+        artLabel: `0${n} / NEW PROJECT`,
+        mockupEyebrow: 'FEATURED WORK',
+        mockupHeadline: 'Your project\nheadline here.',
+        mockupFooter: 'Concept → build → launch',
+        floatNote: '✳ Live build',
+        conceptLabel: 'Concept illustration',
+        meta: `0${n} / Project`,
+        year: String(new Date().getFullYear()),
+        title: `New Project ${n}`,
+        tagline: 'Short tagline goes here.',
+        description: 'Explain what this project does and how you built it.',
+        contribution: 'Design, frontend and backend.',
+        liveUrl: '',
+        repoUrl: ''
+      });
+      renderProjects();
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', async () => {
+      if (!portfolio) return;
+      syncFormToData();
+      try {
+        const res = await fetch('/api/portfolio', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(portfolio)
+        });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.error || 'Save failed.');
+        setStatus('Saved to data/portfolio.json! Refresh the main site to see your changes.');
+      } catch (err) {
+        setStatus(err.message, true);
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>
