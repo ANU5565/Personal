@@ -143,12 +143,14 @@
       "conceptLabel": "Concept illustration",
       "meta": "02 / System / Workflow",
       "year": "2026",
-      "title": "Your second project",
+      "title": "LifeOS-AI",
       "tagline": "Different problems, sharp execution.",
-      "description": "Summarize the workflow, tools or stack you used to ship this project and any results or metrics you want to highlight.",
+      "description": "Don't ask AI what to do. Let AI find what you're about to miss. Sound's weird right !! Check it out 🧘🏻‍♂️
+
+",
       "contribution": "System planning, implementation, testing and performance tuning.",
       "liveUrl": "",
-      "repoUrl": "https://github.com/your-handle/project-two"
+      "repoUrl": "https://github.com/ANU5565/LifeOS-AI"
     },
     {
       "id": "project-3",
