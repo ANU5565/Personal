@@ -1,10 +1,10 @@
 ﻿export const DEFAULT_PORTFOLIO_DATA = {
   "profile": {
-    "name": "Your Name",
-    "firstName": "Your Name",
-    "monogram": "yn.",
+    "name": "ANUROOP DASARI",
+    "firstName": "Anuroop",
+    "monogram": "Ad.",
     "roleTitle": "Creative developer, designer & builder",
-    "metaDescription": "Your Name — creative developer, designer and builder. Portfolio of selected work, projects and digital experiences.",
+    "metaDescription": "Anuroop — creative developer, designer and builder. Portfolio of selected work, projects and digital experiences.",
     "statusTag": "✳ Strategy · Content · Web",
     "timezone": "Asia/Kolkata",
     "locale": "en-IN",
