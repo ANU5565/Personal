@@ -35,9 +35,9 @@
     { "label": "⁴ Contact", "href": "#contact" }
   ],
   "socials": {
-    "linkedin": { "label": "LinkedIn", "url": "https://www.linkedin.com/in/your-handle/" },
-    "instagram": { "label": "Instagram", "url": "https://www.instagram.com/your-handle/" },
-    "github": { "label": "GitHub", "url": "https://github.com/your-handle" }
+    "linkedin": { "label": "LinkedIn", "url": "https://www.linkedin.com/in/anuroop-dasari-20b8a4328/" },
+    "instagram": { "label": "Instagram", "url": "https://www.instagram.com/anuur.up/" },
+    "github": { "label": "GitHub", "url": "https://github.com/ANU5565" }
   },
   "heroApps": [
     {
