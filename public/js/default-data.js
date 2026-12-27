@@ -105,9 +105,8 @@
     "filters": [
       { "id": "all", "label": "All" },
       { "id": "strategy", "label": "Strategy" },
-      { "id": "creator", "label": "Creator" }
+      { "id": "creator", "label": "Curosity" }
     ],
-    "note": "Project visuals are editorial illustrations, not client screenshots. Replace these with your own projects in data/portfolio.json or /admin.html."
   },
   "projects": [
     {
