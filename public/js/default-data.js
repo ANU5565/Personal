@@ -9,7 +9,7 @@
     "timezone": "Asia/Kolkata",
     "locale": "en-IN",
     "bio": "Hi, I’m Your Anuu. I build weird things, create chaos and develop things for the internet.",
-    "exploreCta": "Explore my work ↓",
+    "exploreCta": "Explore my weridness ↓",
     "avatar": {
       "src": "assets/avatar.jpg",
       "alt": "Glossy 3D avatar portrait",
@@ -24,9 +24,9 @@
         "welcome!"
       ]
     },
-    "email": "you@example.com",
-    "emailSubject": "Project inquiry — Your Name",
-    "browserLabel": "yourname / web"
+    "email": "anurup911@gmail.com",
+    "emailSubject": "Project inquiry — Anuroop",
+    "browserLabel": "Anuroop / web"
   },
   "navigation": [
     { "label": "¹ Home", "href": "#home" },
