@@ -44,7 +44,7 @@
       "id": "instagram",
       "label": "Instagram",
       "iconType": "instagram",
-      "href": "https://www.instagram.com/your-handle/",
+      "href": "https://www.instagram.com/anuur.up/",
       "external": true,
       "style": "instagram"
     },
@@ -53,7 +53,7 @@
       "label": "LinkedIn",
       "iconType": "text",
       "iconText": "in",
-      "href": "https://www.linkedin.com/in/your-handle/",
+      "href": "https://www.linkedin.com/in/anuroop-dasari-20b8a4328/",
       "external": true,
       "style": "linkedin"
     },
@@ -68,10 +68,10 @@
     },
     {
       "id": "creator",
-      "label": "Creator & collabs",
+      "label": "Curosity & chaos",
       "iconType": "text",
       "iconText": "▷",
-      "href": "#creator",
+      "href": "#Curosity",
       "external": false,
       "style": "creator"
     },
