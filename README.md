@@ -1,8 +1,5 @@
 # Interactive Desktop Portfolio (Full-Stack)
 
-A clean, modular, zero-dependency full-stack portfolio built from scratch with the exact same visual layout, color grading, typography, pastel showcase mockups, and animations.
-
-Every link, name, monogram, bio, social handle, project, service, and contact address is loaded from **`data/portfolio.json`** — so clicking anything takes visitors to **your** links and projects.
 
 ## Folder Structure
 
