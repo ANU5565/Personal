@@ -145,9 +145,7 @@
       "year": "2026",
       "title": "LifeOS-AI",
       "tagline": "Different problems, sharp execution.",
-      "description": "Don't ask AI what to do. Let AI find what you're about to miss. Sound's weird right !! Check it out 🧘🏻‍♂️
-
-",
+      "description": "Don't ask AI what to do. Let AI find what you're about to miss. Sound's weird right !! Check it out 🧘🏻‍♂️",
       "contribution": "System planning, implementation, testing and performance tuning.",
       "liveUrl": "",
       "repoUrl": "https://github.com/ANU5565/LifeOS-AI"
