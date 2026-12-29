@@ -164,12 +164,13 @@
       "conceptLabel": "Concept illustration",
       "meta": "03 / Product / UI",
       "year": "2026",
-      "title": "Your third project",
+      "id": " ",
+      "title": "Devoloper Voice Agent",
       "tagline": "Crafted with intention.",
-      "description": "Explain the core technical challenge, design decisions, and what you learned while building this project.",
+      "description": "VoiceCode AI is a voice-enabled developer assistant that connects to any public GitHub repository, builds an isolated code-aware search index, and answers complex technical questions using ground-truth source code, spoken audio, and cross-file execution tracing.",
       "contribution": "Product thinking, component architecture and interactive prototyping.",
       "liveUrl": "",
-      "repoUrl": "https://github.com/your-handle/project-three"
+      "repoUrl": "https://github.com/ANU5565/DevoloperVocieAgent"
     },
     {
       "id": "project-4",
