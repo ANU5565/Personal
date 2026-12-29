@@ -15,8 +15,8 @@
       "alt": "Glossy 3D avatar portrait",
       "ariaLabel": "Say hello",
       "defaultGreeting": "willkommen!",
-      "hoverGreeting": "hey, you!",
-      "focusGreeting": "say hi!",
+      "hoverGreeting": "hey, Du!",
+      "focusGreeting": "say Hallo!",
       "greetings": [
         "hey, you!",
         "glad you’re here!",
