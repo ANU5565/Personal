@@ -186,12 +186,12 @@
       "conceptLabel": "Concept illustration",
       "meta": "04 / Creator / Short-form",
       "year": "2026",
-      "title": "AI & tech storytelling",
+      "title": "Photo Booth",
       "tagline": "Tech, without the jargon.",
-      "description": "Share your content projects, video series, open-source experiments, or creative collaborations here.",
+      "description": "Introvert Rom's ,This is for u",
       "contribution": "Research, hooks, scripts, prototypes and creator-led storytelling.",
-      "liveUrl": "",
-      "repoUrl": ""
+      "liveUrl": "photo-booth-eta-virid.vercel.app",
+      "repoUrl": "https://github.com/ANU5565/PhotoBooth"
     }
   ],
   "aboutSection": {
