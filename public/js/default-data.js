@@ -205,16 +205,16 @@
     "panelEyebrow": "Experience",
     "entries": [
       {
-        "title": "Your Role / Company",
-        "description": "Summarize your main responsibilities, tools, projects and impact here."
+        "title": "Open Source Contributor",
+        "description": "I work on 30+ real world projects and 150+ real world issues, "
       },
       {
-        "title": "Independent creator",
+        "title": "Entreprenuer",
         "description": "Personal builds, open-source projects, writing or technical experiments."
       },
       {
         "title": "Education",
-        "description": "Your Degree / University — year."
+        "description": "CSE(DATA SCIENCE) - SVCE — 2028."
       }
     ]
   },
