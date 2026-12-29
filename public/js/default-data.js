@@ -14,7 +14,7 @@
       "src": "assets/photo-centered.jpg",
       "alt": "Glossy 3D avatar portrait",
       "ariaLabel": "Say hello",
-      "defaultGreeting": "welcome!",
+      "defaultGreeting": "willkommen!",
       "hoverGreeting": "hey, you!",
       "focusGreeting": "say hi!",
       "greetings": [
