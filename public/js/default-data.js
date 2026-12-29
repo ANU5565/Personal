@@ -11,7 +11,7 @@
     "bio": "Hi, I’m Your Anuu. I build weird things, create chaos and develop things for the internet.",
     "exploreCta": "Explore my weridness ↓",
     "avatar": {
-      "src": "assets/avatar.jpg",
+      "src": "assets/photo-centered.jpg",
       "alt": "Glossy 3D avatar portrait",
       "ariaLabel": "Say hello",
       "defaultGreeting": "welcome!",
