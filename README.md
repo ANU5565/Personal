@@ -51,6 +51,3 @@ npm start
 - `POST /api/contact` — Validates & saves a contact inquiry to `data/messages.json`
 - `GET  /api/messages` — Lists saved inquiries *(localhost only, or Bearer `ADMIN_TOKEN` env var)*
 
-## Static Deployment (Optional — e.g. GitHub Pages)
-
-If you want to host just the frontend statically on GitHub Pages without the Node backend, copy your edited `data/portfolio.json` into `public/js/default-data.js` (`export const DEFAULT_PORTFOLIO_DATA = { ... };`) and deploy the contents of `public/`.
