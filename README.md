@@ -49,5 +49,4 @@ npm start
 - `GET  /api/portfolio` — Returns `data/portfolio.json`
 - `POST /api/portfolio` — Saves updated `data/portfolio.json` *(localhost only, or Bearer `ADMIN_TOKEN` env var)*
 - `POST /api/contact` — Validates & saves a contact inquiry to `data/messages.json`
-- `GET  /api/messages` — Lists saved inquiries *(localhost only, or Bearer `ADMIN_TOKEN` env var)*
 
