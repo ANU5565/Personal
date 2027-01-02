@@ -41,18 +41,7 @@ Requires Node.js 18+. No `npm install` needed!
 npm start
 ```
 
-- Portfolio: `http://127.0.0.1:3000`
-- Local Editor (name, links, projects, messages): `http://127.0.0.1:3000/admin`
 
-## How to Customize
-
-1. **Via the browser editor** (easiest): open `http://127.0.0.1:3000/admin`, update your name, monogram, bio, email, LinkedIn/Instagram/GitHub links, avatar choice, and projects, then click **Save changes**.
-2. **Directly in JSON**: edit `data/portfolio.json` and refresh the page.
-3. **Add a live/repo link to any project**: set `liveUrl` and `repoUrl` inside that project object in `data/portfolio.json` — clickable `View live ↗` and `Source code ↗` links automatically appear inside the project's expanded card.
-4. **Swap your hero image**: set `profile.avatar.src` in `data/portfolio.json` to:
-   - `assets/avatar.jpg`
-   - `assets/avatar-glossy-v2.jpg`
-   - `assets/photo-centered.jpg`
 
 ## Backend API Endpoints
 
